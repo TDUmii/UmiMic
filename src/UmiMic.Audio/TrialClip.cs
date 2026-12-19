@@ -65,7 +65,7 @@ public sealed class TrialClip : IDisposable
         return new TrialToneStream(_basis, _speechOpen, percent, tone);
     }
 
-    public TrialPlayer ListenTone(int percent, VoiceTone tone) => new(OpenToneStream(percent, tone));
+    public TrialPlayer ListenTone(int percent, VoiceTone tone, string? output = null) => new(OpenToneStream(percent, tone), output);
 
     internal static int? SuggestSpeech(ReadOnlySpan<float> rms, ReadOnlySpan<float> speech)
     {
@@ -107,10 +107,10 @@ public sealed class TrialClip : IDisposable
         return _comparison;
     }
 
-    public TrialPlayer ListenUnfiltered(int percent)
+    public TrialPlayer ListenUnfiltered(int percent, string? output = null)
     {
         Comparison(percent);
-        return new TrialPlayer(_comparison!);
+        return new TrialPlayer(_comparison!, output);
     }
 
     internal static int? Suggest(ReadOnlySpan<float> rms)
@@ -126,11 +126,11 @@ public sealed class TrialClip : IDisposable
         return Boost.Clamp((int)Math.Round(gain * 4) * 25);
     }
 
-    public TrialPlayer Listen(bool boosted)
+    public TrialPlayer Listen(bool boosted, string? output = null)
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
         if (!Complete) throw new InvalidOperationException("Hãy nói hết 5 giây trước khi nghe lại.");
-        return new TrialPlayer(boosted ? _processed : _original);
+        return new TrialPlayer(boosted ? _processed : _original, output);
     }
 
     internal ReadOnlySpan<float> Original => _original;
@@ -238,16 +238,16 @@ public sealed class TrialPlayer : IDisposable
         }
     }
 
-    internal TrialPlayer(float[] samples) : this(new Preview(samples, null)) { }
-    internal TrialPlayer(TrialToneStream stream) : this(new Preview(null, stream)) { }
-    private TrialPlayer(Preview source)
+    internal TrialPlayer(float[] samples, string? output = null) : this(new Preview(samples, null), output) { }
+    internal TrialPlayer(TrialToneStream stream, string? output = null) : this(new Preview(null, stream), output) { }
+    private TrialPlayer(Preview source, string? output)
     {
         _source = source;
         using var devices = new MMDeviceEnumerator();
-        _device = devices.GetDefaultAudioEndpoint(DataFlow.Render, Role.Multimedia);
+        _device = output == null ? devices.GetDefaultAudioEndpoint(DataFlow.Render, Role.Multimedia) : devices.GetDevice(output);
         try
         {
-            if (AudioDevices.IsCable(_device) || AudioDevices.IsVirtual(_device.DeviceFriendlyName + " " + _device.FriendlyName))
+            if (!SpeakerDevices.IsPhysical(_device))
                 throw new InvalidOperationException("Chọn loa hoặc tai nghe thật làm đầu ra mặc định trước khi nghe thử.");
             _player = new WasapiOut(_device, AudioClientShareMode.Shared, true, 40);
             _player.Init(source);

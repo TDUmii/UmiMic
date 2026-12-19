@@ -60,7 +60,7 @@ internal sealed class ToneProcessor
         _pitch.Clear();
     }
 
-    private sealed class Bell
+    internal sealed class Bell
     {
         private readonly double _b0, _b1, _b2, _a2;
         private double _z1, _z2;

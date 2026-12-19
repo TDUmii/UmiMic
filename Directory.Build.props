@@ -5,7 +5,9 @@
     <Nullable>enable</Nullable>
     <LangVersion>12.0</LangVersion>
     <PlatformTarget>x64</PlatformTarget>
-    <Version>1.2.0</Version>
+    <Version>1.3.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
     <Product>Umi Mic</Product>
     <Authors>Umi Mic</Authors>
     <InvariantGlobalization>false</InvariantGlobalization>

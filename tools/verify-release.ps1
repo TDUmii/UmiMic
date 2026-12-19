@@ -18,6 +18,11 @@ function Invoke-MicButton([System.Windows.Automation.AutomationElement]$Element)
     $action.Invoke()
     Start-Sleep -Milliseconds 230
 }
+function Select-MicPage([System.Windows.Automation.AutomationElement]$RootElement, [string]$Name) {
+    $tab = Get-MicElement $RootElement $Name
+    $tab.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
+    Start-Sleep -Milliseconds 230
+}
 function Wait-MicWindow([Diagnostics.Process]$Process) {
     $watch = [diagnostics.stopwatch]::StartNew()
     do {
@@ -36,14 +41,23 @@ foreach ($label in 'lite','standalone') {
     $file = Get-Item -LiteralPath $path
     $hash = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash
     $checks += "$hash  $label/UmiMic.exe"
-    if ($file.VersionInfo.ProductVersion -notlike "$version*") { throw "Incorrect binary version: $label" }
+    if ($file.VersionInfo.ProductVersion -ne $version) { throw "Incorrect binary version: $label" }
     $zip = Get-Item -LiteralPath (Join-Path $release "UmiMic-$version-$label-win-x64.zip")
     $zipHash = (Get-FileHash -LiteralPath $zip.FullName -Algorithm SHA256).Hash
     $checks += "$zipHash  $($zip.Name)"
     $archive = [IO.Compression.ZipFile]::OpenRead($zip.FullName)
     try {
         $entry = $archive.GetEntry('UmiMic.exe')
-        if (!$entry -or $entry.Length -ne $file.Length -or $archive.Entries.Count -lt 7) { throw "Archive incomplete: $label" }
+        if (!$entry -or $entry.Length -ne $file.Length -or $archive.Entries.Count -ne 8) { throw "Archive incomplete: $label" }
+        foreach ($asset in $archive.Entries) {
+            if ($asset.FullName -notmatch '^(UmiMic\.exe|HUONG-DAN\.txt|licenses/(Dotnet-third-party|Dotnet|NAudio|RNNoise|Silero-VAD|WindowsDesktop)\.txt)$') { throw "Unexpected package file" }
+            if ($asset.Name -eq 'UmiMic.exe') { continue }
+            $source = Join-Path $root $asset.FullName
+            $stream = $asset.Open()
+            try {
+                if ((Get-FileHash -InputStream $stream).Hash -ne (Get-FileHash -LiteralPath $source).Hash) { throw "Outdated package file: $($asset.Name)" }
+            } finally { $stream.Dispose() }
+        }
         if (!($archive.Entries | Where-Object Name -eq 'Silero-VAD.txt')) { throw "Missing Silero license: $label" }
         $stream = $entry.Open()
         try {
@@ -93,6 +107,16 @@ foreach ($label in $targets) {
         Write-Host "OK  Natural, Warm and Deep controls, current style $($selectedModes[0].Current.Name)"
         $route = (Get-MicElement $win 'RouteName').Current.Name
         Write-Host "OK  $label startup, $value%, mic=$($selected[0].Current.Name), routed to $route, input remains off"
+        Select-MicPage $win 'SpeakerTab'
+        $speakerRange = (Get-MicElement $win 'SpeakerGain').GetCurrentPattern([System.Windows.Automation.RangeValuePattern]::Pattern)
+        if ($speakerRange.Current.Minimum -ne 100 -or $speakerRange.Current.Maximum -ne 400) { throw 'Speaker range mismatch' }
+        if ((Get-MicElement $win 'SpeakerPower').Current.Name -ne 'Bật tăng loa' -or (Get-MicElement $win 'StereoButton').Current.IsEnabled) { throw 'Unexpected speaker start' }
+        foreach ($control in 'Outputs','Neutral','Dialogue','Bass','Leveling','Pan','AutoRoute','MixerButton') { $null = Get-MicElement $win $control }
+        Select-MicPage $win 'UpdateTab'
+        if ((Get-MicElement $win 'EditionLabel').Current.Name -ne $label -or (Get-MicElement $win 'VersionLabel').Current.Name -ne "Phiên bản $version") { throw 'Update edition or version mismatch' }
+        if (!(Get-MicElement $win 'CheckUpdate').Current.IsEnabled -or (Get-MicElement $win 'Headline').Current.Name -ne 'Sẵn sàng kiểm tra') { throw 'Unexpected update state' }
+        Select-MicPage $win 'MicTab'
+        Write-Host "OK  $label stereo controls, idle start, manual updater and version $version"
         if ($label -eq 'lite') {
             Invoke-MicButton (Get-MicElement $win 'HelpButton')
             Invoke-MicButton (Get-MicElement $win 'Giấy phép' -ByName)

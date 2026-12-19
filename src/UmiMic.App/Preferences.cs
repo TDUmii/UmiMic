@@ -5,12 +5,16 @@ using UmiMic.Audio;
 namespace UmiMic.App;
 
 internal sealed record Preferences(int Percent = Boost.Default, bool Denoise = true, string? MicId = null,
-    ToneMode Mode = ToneMode.Natural, int Amount = VoiceTone.DefaultAmount)
+    ToneMode Mode = ToneMode.Natural, int Amount = VoiceTone.DefaultAmount,
+    int SpeakerPercent = 125, SpeakerMode SpeakerMode = SpeakerMode.Natural,
+    bool Leveling = false, int Balance = 0, string? SpeakerId = null, bool AutoRoute = true)
 {
     private Preferences Validated()
     {
         var tone = new VoiceTone(Mode, Amount).Validated;
-        return this with { Percent = Boost.Clamp(Percent), Mode = tone.Mode, Amount = tone.Amount };
+        var speakers = new SpeakerSettings(SpeakerPercent, SpeakerMode, Leveling, Balance).Validated;
+        return this with { Percent = Boost.Clamp(Percent), Mode = tone.Mode, Amount = tone.Amount,
+            SpeakerPercent = speakers.Percent, SpeakerMode = speakers.Mode, Balance = speakers.Balance };
     }
     private static readonly string SettingsPath = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "UmiMic", "settings.json");

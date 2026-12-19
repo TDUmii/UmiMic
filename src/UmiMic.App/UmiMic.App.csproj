@@ -11,6 +11,8 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>false</SelfContained>
+    <Edition Condition="'$(SelfContained)' == 'true'">standalone</Edition>
+    <Edition Condition="'$(Edition)' == ''">lite</Edition>
   </PropertyGroup>
   <ItemGroup>
     <Using Remove="System.Drawing" />
@@ -19,6 +21,8 @@
     <Resource Include="..\..\assets\UmiMic.ico" Link="UmiMic.ico" />
     <Resource Include="..\..\assets\Off.ico" Link="Off.ico" />
     <EmbeddedResource Include="..\..\licenses\*.txt" LogicalName="Notices.%(Filename)" />
+    <EmbeddedResource Include="..\..\assets\update-public.txt" LogicalName="UmiMic.UpdatePublicKey" />
+    <AssemblyMetadata Include="UmiMic.Edition" Value="$(Edition)" />
     <InternalsVisibleTo Include="UmiMic.Check" />
   </ItemGroup>
 </Project>

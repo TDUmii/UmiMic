@@ -27,3 +27,13 @@ settings.json.tmp
 *.log
 *.zip
 *.dmp
+.umimic-update-*/
+speaker-restore.json
+*.p8
+*.snk
+*.jwk
+*.der
+*.m4a
+*.ogg
+*.webm
+*.aac

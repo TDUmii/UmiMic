@@ -166,7 +166,7 @@
                         </ToggleButton>
                         <Grid IsHitTestVisible="False" Margin="16,0">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition/><ColumnDefinition Width="18"/></Grid.ColumnDefinitions>
-                            <Path Style="{StaticResource Icon}" Stroke="{StaticResource Accent}" Data="M8 5 A4 4 0 0 1 16 5 L16 11 A4 4 0 0 1 8 11 Z M5 10 L5 11 A7 7 0 0 0 19 11 L19 10 M12 18 V22 M9 22 H15" Margin="-4,-1,0,0"/>
+                            <Path x:Name="SourceIcon" Style="{StaticResource Icon}" Stroke="{StaticResource Accent}" Data="M8 5 A4 4 0 0 1 16 5 L16 11 A4 4 0 0 1 8 11 Z M5 10 L5 11 A7 7 0 0 0 19 11 L19 10 M12 18 V22 M9 22 H15" Margin="-4,-1,0,0"/>
                             <ContentPresenter Grid.Column="1" Margin="10,0,8,0" Content="{TemplateBinding SelectionBoxItem}"
                                 ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" VerticalAlignment="Center"/>
                             <TextBlock Grid.Column="1" x:Name="Empty" Margin="10,0" Text="Chọn mic đầu vào" Visibility="Collapsed" Foreground="{StaticResource Muted}"/>
@@ -180,6 +180,10 @@
                         </Popup>
                     </Grid>
                     <ControlTemplate.Triggers>
+                        <Trigger Property="Tag" Value="Speaker">
+                            <Setter TargetName="SourceIcon" Property="Data" Value="M1 7 H6 L12 2 V20 L6 15 H1 Z M16 7 C18 9 18 13 16 15 M19 4 C23 8 23 14 19 18"/>
+                            <Setter TargetName="Empty" Property="Text" Value="Chọn loa hoặc tai nghe"/>
+                        </Trigger>
                         <Trigger Property="SelectedIndex" Value="-1"><Setter TargetName="Empty" Property="Visibility" Value="Visible"/></Trigger>
                         <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Drop" Property="Opacity" Value=".70"/></Trigger>
                         <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Drop" Property="BorderBrush" Value="{StaticResource Accent}"/></Trigger>
@@ -261,6 +265,71 @@
                             <Setter TargetName="Ball" Property="Fill" Value="{StaticResource OnAccent}"/>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{StaticResource Accent}"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".45"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="ScrollBar">
+        <Setter Property="Background" Value="{StaticResource Canvas}"/>
+        <Setter Property="Width" Value="12"/>
+        <Setter Property="MinHeight" Value="20"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ScrollBar">
+                    <Grid Background="{TemplateBinding Background}" Margin="1,3,2,3">
+                        <Track x:Name="PART_Track" Orientation="{TemplateBinding Orientation}" IsDirectionReversed="True"
+                               ViewportSize="{TemplateBinding ViewportSize}" Value="{TemplateBinding Value}"
+                               Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}">
+                            <Track.DecreaseRepeatButton>
+                                <RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0" Focusable="False"/>
+                            </Track.DecreaseRepeatButton>
+                            <Track.Thumb>
+                                <Thumb MinHeight="22" Background="{StaticResource Track}" Cursor="Hand">
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Border x:Name="Handle" Margin="1,0" CornerRadius="4" Background="{TemplateBinding Background}"/>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Handle" Property="Background" Value="{StaticResource Off}"/></Trigger>
+                                                <Trigger Property="IsDragging" Value="True"><Setter TargetName="Handle" Property="Background" Value="{StaticResource Accent}"/></Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                            <Track.IncreaseRepeatButton>
+                                <RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0" Focusable="False"/>
+                            </Track.IncreaseRepeatButton>
+                        </Track>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="Choice" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Height" Value="37"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusCue}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="Frame" BorderThickness="1" CornerRadius="9" Background="Transparent">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Frame" Property="Background" Value="{StaticResource SurfaceHi}"/>
+                            <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter Property="Foreground" Value="{StaticResource Accent}"/>
+                            <Setter TargetName="Frame" Property="BorderBrush" Value="{StaticResource Accent}"/>
+                            <Setter TargetName="Frame" Property="Background" Value="{StaticResource ActiveSurface}"/>
+                        </Trigger>
                         <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".45"/></Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

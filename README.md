@@ -1,73 +1,105 @@
-# Umi Mic 1.2.0
+# Umi Mic 1.3.0
 
-Ứng dụng Windows x64 tăng biên độ mic cho cuộc gọi. Mở **UmiMic.exe**, chọn mic thật, kéo thanh phần trăm rồi nhấn **Bật tăng mic**. Trong ứng dụng gọi, chọn **CABLE Output (VB-Audio Virtual Cable)** làm mic. Xem thêm [hướng dẫn sử dụng](HUONG-DAN.txt).
+Ứng dụng Windows x64 để tăng tiếng mic khi gọi điện và tăng âm thanh phát qua loa hoặc tai nghe. Hai đường âm thanh có nút bật riêng. Bạn có thể chỉnh mức tăng ngay khi đang nói hoặc đang nghe.
 
-![Cửa sổ Umi Mic](assets/main.png)
+**[Tải Standalone cho Windows x64](https://github.com/TDUmii/UmiMic/releases/download/v1.3.0/UmiMic-1.3.0-standalone-win-x64.zip)** · [Tải Lite](https://github.com/TDUmii/UmiMic/releases/download/v1.3.0/UmiMic-1.3.0-lite-win-x64.zip) · [Tất cả phiên bản](https://github.com/TDUmii/UmiMic/releases) · [Hướng dẫn sử dụng](HUONG-DAN.txt)
 
-## Chọn chất giọng
+Giải nén ZIP vào thư mục có quyền ghi, rồi mở **UmiMic.exe**. Standalone đi kèm bộ chạy .NET. Lite dùng .NET Desktop Runtime 8 x64 đã cài trên máy. Cả hai đều xử lý âm thanh ngay trên máy và khởi động với mic, loa ở trạng thái tắt.
 
-Mở [mẫu tiếng Việt ngoại tuyến](release/Nghe-thu-chat-giong.html) và nhấn **Phát** để so sánh ba chế độ ở cùng vị trí trong câu. Chỉ bản nghe thử dùng các mốc 25%. Trong app, thanh nhỏ chỉnh từng 1%, độc lập với mức tăng âm.
+<p>
+  <img src="assets/main.png" width="365" alt="Mức tăng mic và lựa chọn giọng ấm">
+  <img src="assets/speakers.png" width="365" alt="Loa stereo với Rõ lời, cân bằng và cân âm lượng">
+</p>
 
-| Chế độ | Tác dụng | Gợi ý |
+## Dùng ngay
+
+| Bạn muốn | Thao tác | Thiết bị cần có |
 | --- | --- | --- |
-| Tự nhiên | Giữ đường tiếng của bản 1.1.0 | Chọn để bỏ hiệu ứng |
-| Ấm hơn | Làm đầy dải trung trầm và dịu bớt âm sắc, giữ cao độ | Thử 50% |
-| Trầm hơn | Hạ cao độ phần có giọng và bổ sung chút ấm, giữ nhịp nói | Thử 35–50%, tối đa 3 bán âm |
+| Người khác nghe bạn rõ hơn | Trong **Mic**, chọn mic thật, thử 300–400% và bấm **Bật tăng mic**. Chọn **CABLE Output** làm mic trong ứng dụng gọi. | Mic thật và [VB-CABLE](https://vb-audio.com/Cable/) |
+| Thử giọng trước khi gọi | Tắt tăng mic, bấm **Thử giọng**, chờ một giây rồi nói một câu. Nghe lại bằng tai nghe. | Mic thật và đầu ra vật lý |
+| Nghe to hơn hoặc rõ lời hơn | Trong **Loa**, chọn loa thật, bắt đầu ở 100%, bấm **Bật tăng loa** rồi tăng dần. | Loa hoặc tai nghe thật và **Steam Streaming Speakers** của Steam Remote Play |
+| Kiểm tra phiên bản | Chọn **Cập nhật → Kiểm tra cập nhật**. Bạn quyết định khi nào cài. | Mạng để truy cập GitHub |
 
-Có thể đổi ngay khi gọi. Khi không gọi, tắt tăng mic và chọn **Thử giọng** để nghe chính mình. Sau khi thu 5 giây, nhấn nút nghe bên phải rồi chuyển giọng hoặc kéo thanh nhỏ ngay trong lúc phát. **Dùng giọng này** lưu lựa chọn, còn **Esc** bỏ thay đổi. Nút có số phần trăm gợi ý cũng thay đổi mức tăng mic.
+Ứng dụng không cài trình điều khiển. Thiếu Steam Streaming Speakers vẫn dùng được mic. Thiếu VB-CABLE vẫn dùng được loa và thử giọng riêng. Bấm **F1** để xem hướng dẫn. Khi cửa sổ có tiêu điểm, **Ctrl+M** điều khiển mic và **Ctrl+L** điều khiển loa. Nút thu nhỏ giữ app ở khay hệ thống. Nhấn **×** để dừng cả hai và thoát.
 
-![Thử giọng trầm](assets/trial.png)
+## Mic và chất giọng
 
-## Nghe thử trước và sau lọc
+- **Ưu tiên giọng nói** giảm tiếng gió, quạt và tạp âm trong khoảng nghỉ. Bộ lọc không phân biệt người nói chính với người nói bên cạnh. Giọng khác hoặc nhạc có lời vẫn có thể lọt qua.
+- **Tự nhiên** giữ màu giọng. **Ấm hơn** thêm độ đầy và làm dịu âm sắc, giữ cao độ. **Trầm hơn** hạ cao độ phần có giọng và giữ nhịp nói. Hãy thử 35–50%. Mức tối đa hạ khoảng 3 bán âm.
+- **Thử giọng** thu 5 giây vào bộ nhớ. So sánh giọng gốc, bản tăng chưa lọc và bản đã xử lý. Chuyển chất giọng hoặc kéo cường độ trong lúc nghe. **Dùng giọng này** lưu lựa chọn, **Esc** bỏ thay đổi. Nút có số phần trăm gợi ý cũng áp dụng mức tăng mới.
 
-Mở [bản nghe thử ngoại tuyến](release/Nghe-thu-Umi-Mic.html) bằng trình duyệt, nhấn **Phát** rồi chuyển giữa **Chưa lọc** và **Đã lọc**. Cả hai bản dùng cùng một câu tiếng Việt có lẫn tiếng gió, tiếng gõ phím và tiếng ù, cùng mức 373% và cùng vị trí phát. Mẫu này dùng âm thanh công khai, không cần truy cập mic và không thay đổi mức âm đang dùng. Nguồn và giấy phép nằm ở cuối trang.
+Khi dừng tăng mic, tín hiệu vào CABLE Output cũng dừng. Chọn lại mic thật trong phần mềm gọi nếu muốn tiếp tục nói. App không tự đổi mic mặc định Windows và không đưa tiếng mic trực tiếp ra loa.
 
-Để so sánh bằng giọng của bạn, hãy chọn **Tắt tăng mic** khi đã kết thúc cuộc gọi, rồi chọn **Thử giọng**. App giữ mẫu trong bộ nhớ đến khi bạn quay lại.
+## Loa và tai nghe
 
-## Dòng tín hiệu
+**Tự chuyển đầu ra Windows** tạm đưa các ứng dụng dùng loa mặc định qua Steam Streaming Speakers. Umi Mic nhận tín hiệu stereo từ thiết bị ảo này và phát ra thiết bị vật lý bạn đã chọn. Khi tắt hoặc thoát, app khôi phục các đầu ra còn trỏ tới loa ảo. Nếu bạn vừa chọn một thiết bị khác, app giữ lựa chọn đó. Tai nghe liên lạc riêng được giữ nguyên.
 
-Mic thật → WASAPI chế độ chia sẻ → mono 48 kHz → lọc thông cao 72 Hz → Ưu tiên giọng nói → chỉnh chất giọng → tăng 100–1000% → giới hạn đỉnh → hàng đợi bù chênh lệch đồng hồ → CABLE Input → CABLE Output.
+Muốn tăng riêng một ứng dụng, bỏ chọn **Tự chuyển đầu ra Windows** rồi bật loa. Mở **Bộ trộn Windows** và chọn **Steam Streaming Speakers** cho ứng dụng cần tăng. Khi dừng, trả đầu ra riêng đó về **Mặc định**. Đây cũng là cách dùng khi Windows không cho phép chuyển tự động. Tính năng chuyển tự động sử dụng giao diện Windows IPolicyConfig không được công bố chính thức, nên khả năng tương thích có thể khác giữa các máy.
 
-**Ấm hơn** dùng bộ cân bằng tại 77, 207, 580 và 7150 Hz để thêm độ đầy và hạn chế tiếng ù. **Trầm hơn** ước lượng chu kỳ giọng, dịch cao độ trên phần có tính tuần hoàn rồi ghép chồng các đoạn sóng. Mức 50% tương ứng với khoảng 1,5 bán âm. Giọng thì thầm và phụ âm vô thanh có thể ít thay đổi. Khi bật lọc, hiệu ứng chỉ được áp dụng khi bộ nhận diện đủ tin cậy. Khi tắt lọc, hiệu ứng có thể tác động lên cả âm nền.
+- **Tự nhiên**, **Rõ lời** và **Bass ấm** lần lượt giữ âm gốc, nhấn hội thoại hoặc nhấn tiếng trầm. **Cân âm lượng** giảm chênh lệch giữa đoạn nhỏ và lớn.
+- **Thử loa trái / phải** phát hai nốt nhẹ khi bạn bấm. Chỉnh thanh cân bằng rồi bấm vào số bên cạnh để trở về giữa.
+- Nếu loa vẫn im, kiểm tra hai thanh L/R, âm lượng của cả loa ảo và loa thật, rồi kiểm tra ứng dụng phát có ghim vào thiết bị khác hay không. Một số ứng dụng cần mở lại sau khi đổi đầu ra.
+- Không dùng đồng thời với phiên Steam Remote Play. Không chọn Steam Streaming Microphone hoặc CABLE Input làm loa nghe. Nếu app bị ngắt đột ngột, mở lại để khôi phục đầu ra. Bạn cũng có thể chọn loa thật trong **Cài đặt Windows → Hệ thống → Âm thanh**.
 
-**Ưu tiên giọng nói** điều chỉnh bộ lọc tần số thấp theo mức ù, chạy RNNoise 0.2 ở 48 kHz và dùng [Silero VAD](https://github.com/snakers4/silero-vad/tree/446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4) ở 16 kHz để phân biệt khoảng nói với tiếng nền. App điều chỉnh mức giữ phụ âm theo tiếng ồn đo được và giảm âm dần sau khi dứt câu. Chế độ này không nhận diện chủ giọng. Tiếng người xung quanh, nhạc có lời và một số tiếng động giống giọng nói vẫn có thể lọt qua.
+Mức 200% tương ứng hệ số biên độ 2 lần trước giới hạn đỉnh. Độ to cảm nhận còn phụ thuộc vào bản thu, phần cứng, âm lượng hệ thống và hiệu ứng đang chọn. Khi dùng tai nghe, giảm âm lượng nghe trước khi thử. Nếu thấy báo hạ đỉnh liên tục, hãy giảm mức tăng.
 
-Hai đường tín hiệu được căn thẳng hàng để chuyển chế độ khi đang gọi. Bộ xử lý giữ trước 50 ms âm thanh cho nhận diện giọng và 2,5 ms cho giới hạn đỉnh. Khi hạ giọng, vị trí đọc dịch thêm tối đa khoảng 21,3 ms trong bộ đệm, không kéo dài câu nói. Độ trễ thực tế còn phụ thuộc thiết bị, Windows, VB-CABLE và ứng dụng gọi. Phần trăm tăng mic là hệ số khuếch đại tuyến tính trước khi giới hạn đỉnh ở 0,84.
+<p>
+  <img src="assets/trial.png" width="365" alt="Nghe thử riêng và chỉnh độ trầm">
+  <img src="assets/updates.png" width="365" alt="Kiểm tra cập nhật theo yêu cầu">
+</p>
 
-Mở app luôn bắt đầu ở trạng thái tắt. Không thay đổi endpoint mặc định, mức âm lượng Windows, thiết lập mic của ứng dụng khác, registry hay cấu hình tự khởi động. Nếu mic đã lưu bị rút, người dùng chọn lại mic trước khi phát. Không phát trực tiếp mic ra loa. Không tự cài driver.
+## Cập nhật và quyền riêng tư
 
-Bản thử riêng dài 5 giây. Chế độ thử không mở CABLE Input. **Chưa lọc** chỉ tăng âm. Nút nghe bên phải áp dụng cả chất giọng đang chọn và tuỳ chọn lọc. Cả hai dùng cùng hệ số khuếch đại và giới hạn đỉnh. App chỉ phát lại qua loa mặc định khi người dùng yêu cầu. Bộ gợi ý dùng các khung có giọng nói khi bật lọc. Bản thử nằm trong bộ nhớ và bị xoá khi quay lại. Máy lưu ID thiết bị, mức tăng, lọc ồn, chế độ giọng, cường độ và thư viện RNNoise có kiểm tra SHA-256 trong thư mục dữ liệu người dùng UmiMic.
+Từ 1.3.0, bấm **Kiểm tra cập nhật** để tra bản phát hành ổn định trên GitHub. Nếu có phiên bản mới, bấm **Tải và cài đặt** khi mic, loa và thử giọng đều đã dừng. Có thể huỷ khi đang tải. Ứng dụng giữ đúng loại Lite hoặc Standalone, đối chiếu chữ ký ECDSA P-256 của thông tin cập nhật và mã SHA-256 của ZIP và tệp thực thi trước khi thay thế, rồi tự mở lại. Bản 1.2.0 trở về trước cần tải ZIP mới lần đầu.
 
-## Biên dịch
+- Tệp thực thi chưa ký Authenticode. Chữ ký của thông tin cập nhật được kiểm tra bên trong Umi Mic.
+- Âm thanh được xử lý cục bộ. Phiên thử không gửi vào CABLE và được xoá khỏi bộ nhớ khi quay lại. App không gửi âm thanh hay thiết lập cho máy chủ cập nhật. Yêu cầu kiểm tra và tải bản mới sử dụng HTTPS đến GitHub và máy chủ phân phối của GitHub.
+- Thiết lập nằm trong `%LOCALAPPDATA%\UmiMic\settings.json`. Khi chuyển loa tự động, `speaker-restore.json` lưu các đầu ra cần khôi phục. Bộ lọc RNNoise được giải nén và kiểm tra mã băm trong thư mục `lib` cùng vị trí.
+
+## Xử lý tín hiệu
+
+**Mic** đi từ WASAPI sang mono 48 kHz, lọc thông cao 72 Hz, giảm ồn, chỉnh chất giọng, tăng 100–1000%, giới hạn đỉnh 0,84, rồi qua CABLE Input đến CABLE Output. RNNoise 0.2 chạy ở 48 kHz và [Silero VAD](https://github.com/snakers4/silero-vad/tree/446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4) ở 16 kHz. Bộ xử lý giữ trước 50 ms cho nhận diện giọng và 2,5 ms cho giới hạn đỉnh. Khi hạ cao độ, vị trí đọc có thể dịch thêm khoảng 21,3 ms.
+
+**Loa** lấy âm thanh bằng [WASAPI loopback](https://learn.microsoft.com/en-us/windows/win32/coreaudio/loopback-recording) từ đúng đầu ra ảo. Bộ xử lý stereo 48 kHz chỉnh EQ, cân bằng, khuếch đại 100–400%, cân âm lượng và giới hạn đỉnh chung ở 0,88 để giữ tương quan hai kênh. Hàng đợi bù sai lệch giữa đồng hồ thiết bị. Độ trễ thực tế còn phụ thuộc Windows, trình điều khiển và thiết bị.
+
+## Dựng từ mã nguồn
 
 Dùng Windows x64, .NET SDK 8, PowerShell 7, tar và MinGW-w64 GCC x64. Chạy từ thư mục dự án.
 
 ~~~powershell
-.\tools\publish.ps1
-.\tools\publish.ps1 -Standalone
+.\tools\publish.ps1 -Stage
+.\tools\publish.ps1 -Stage -Standalone
+.\tools\verify-release.ps1 -Stage -PackagesOnly
 ~~~
 
-Lần dựng đầu tải gói mã nguồn [RNNoise 0.2 từ Xiph](https://github.com/xiph/rnnoise/releases/tag/v0.2), đối chiếu SHA-256 rồi biên dịch cho x64 có lựa chọn SSE4.1 và AVX2 lúc chạy. [NAudio.Wasapi 2.4.0](https://github.com/naudio/NAudio) đến từ NuGet. Giấy phép đi kèm trong thư mục licenses và màn hình trợ giúp. [VB-CABLE](https://vb-audio.com/Cable/) do nhà sản xuất cung cấp riêng.
+Lần đầu, script tải [RNNoise 0.2 từ Xiph](https://github.com/xiph/rnnoise/releases/tag/v0.2), đối chiếu SHA-256 rồi biên dịch. [NAudio.Wasapi](https://github.com/naudio/NAudio) đến từ NuGet. Trọng số Silero 16 kHz có sẵn trong `assets/silero-16k.bin`. Script `tools/prepare-vad.py` dùng PyTorch và NumPy nếu cần tái tạo. Giấy phép bên thứ ba nằm trong [licenses](licenses) và màn hình trợ giúp.
 
-- **release/lite** chứa file duy nhất để chạy trên máy có .NET Desktop Runtime 8 x64.
-- **release/standalone** gồm bộ chạy .NET. Cả hai bản dùng cùng bộ xử lý và cần VB-CABLE để chuyển giọng vào ứng dụng gọi.
-- Bản dựng chưa ký Authenticode.
+Các gói thử nằm trong `build/stage-1.3.0`. Bỏ `-Stage` để dựng vào `release`. Chạy `tools/verify-release.ps1 -Stage -AlsoCheckStandalone` khi không có phiên Umi Mic nào đang mở để thử cả hai tệp thực thi.
 
-Trọng số Silero 16 kHz nằm trong `assets/silero-16k.bin` theo giấy phép MIT. `tools/prepare-vad.py` dùng PyTorch và NumPy để tái tạo tài nguyên từ bản gốc đã ghim mã băm, chỉ cần khi muốn tạo lại trọng số. Ứng dụng chạy suy luận C# cục bộ bằng SIMD. Không cần Python, GPU hoặc dịch vụ ngoài khi dùng app.
-
-Thêm `-Stage` vào lệnh đóng gói để dựng trong thư mục riêng khi phiên bản trước đang chạy. Dùng `tools/verify-release.ps1 -Stage -PackagesOnly` để kiểm tra hai tệp ZIP mà không đụng tới phiên gọi.
-
-## Kiểm thử
+### Kiểm thử
 
 ~~~powershell
-rtk dotnet test tests\UmiMic.Tests -c Release
+dotnet test tests\UmiMic.Tests -c Release
 $check = '.\tests\UmiMic.Check\bin\Release\net8.0-windows\win-x64\UmiMic.Check.exe'
 & $check devices
 & $check bench
-& $check meter
 & $check ui .\build\screens
-& $check cable
-& $check realtime 30
+& $check speaker
 ~~~
 
-Các kiểm thử đơn vị chạy với tín hiệu tổng hợp, không mở thiết bị. Lệnh meter mở mic thật trong thời gian ngắn, chỉ lấy số liệu trong bộ nhớ. Lệnh ui dùng cửa sổ riêng ngoài vùng hiển thị và nguồn âm tổng hợp, không mở mic hay định tuyến âm vào CABLE. Lệnh cable phát tín hiệu thử nhỏ vào VB-CABLE khi kênh không được ứng dụng khác sử dụng, đo lại mức tăng, độ ấm và cao độ. Lệnh realtime dùng nhịp thu USB và thay toàn bộ mẫu thật bằng sóng thử trước DSP, sau đó đo lại tại CABLE Output. Nếu có ứng dụng khác sử dụng cáp, kiểm thử sẽ dừng. Không dùng hai lệnh kiểm tra cáp khi đang thực hiện cuộc gọi qua cáp.
+Kiểm thử đơn vị dùng tín hiệu tổng hợp. Kiểm tra giao diện cần thiết bị mic và VB-CABLE hiện diện để đọc danh sách, dùng tín hiệu giả lập, không mở mic thật. Lệnh `speaker` gửi tín hiệu nhỏ vào Steam Streaming Speakers khi thiết bị ảo đang rảnh, đo trong bộ nhớ và kiểm tra các thiết bị mặc định không đổi.
+
+Các kiểm tra thiết bị sau chỉ nên chạy khi đã chủ động chọn thử và không trong cuộc gọi. `meter` mở mic thật. `cable` phát tín hiệu thử vào VB-CABLE. `realtime 30` dùng nhịp thu USB và thay mẫu bằng tín hiệu tổng hợp trước khi xử lý. `speaker-usb --switch-for-3s-at-100 --preview` tạm chuyển đầu ra Windows, thử hai kênh trên loa USB mặc định ở mức 100% rồi trả lại.
+
+Hai trang nghe thử ngoại tuyến có thể tạo cục bộ bằng [build-comparison.py](tools/build-comparison.py) sau khi chuẩn bị đúng ba WAV trong `build/quality` theo tên và mã SHA-256 trong script. Nguồn và ghi công có trong [mẫu so sánh](tools/comparison.html) và [mẫu chất giọng](tools/tones.html). Tệp âm thanh không đi kèm kho mã nguồn.
+
+### Phát hành bản cập nhật
+
+Người duy trì có khóa phát hành tương ứng với `assets/update-public.txt` chạy các lệnh sau khi dựng cả hai gói.
+
+~~~powershell
+.\tools\sign-release.ps1 -Stage
+& $check verify-update .\build\stage-1.3.0
+~~~
+
+Script ký dùng khóa trong Windows CNG của người phát hành. Chỉ khóa công khai đi kèm mã nguồn. Đăng hai ZIP, `SHA256SUMS.txt` và `UmiMic-update.json` trong cùng bản phát hành ổn định có thẻ khớp phiên bản. Sau khi phát hành, chạy `& $check check-update .\build\download-check` để kiểm tra và tải lại cả hai gói qua chính dịch vụ cập nhật của ứng dụng.

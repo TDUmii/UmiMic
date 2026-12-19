@@ -4,11 +4,12 @@ using System.Runtime.InteropServices;
 namespace UmiMic.Audio;
 
 /// <summary>Small clock-adapting FIFO. A late device never causes minutes of stale voice to queue.</summary>
-internal sealed class LiveBuffer : IWaveProvider
+internal sealed class LiveBuffer(bool stereo = false) : IWaveProvider
 {
     private const int Frame = VoiceProcessor.Frame;
     private const int Size = Frame * 12;
-    private readonly float[] _data = new float[Size];
+    private readonly int _channels = stereo ? 2 : 1;
+    private readonly float[] _data = new float[Size * (stereo ? 2 : 1)];
     private readonly object _sync = new();
     private int _read, _count;
     private bool _ready;
@@ -21,7 +22,7 @@ internal sealed class LiveBuffer : IWaveProvider
 
     public void Write(ReadOnlySpan<float> samples)
     {
-        if (samples.Length != Frame) throw new ArgumentException("A single 10 ms block is required");
+        if (samples.Length != Frame * _channels) throw new ArgumentException("A single 10 ms block is required");
         lock (_sync)
         {
             if (_count > 7 * Frame)
@@ -31,8 +32,8 @@ internal sealed class LiveBuffer : IWaveProvider
                 _position = _error = 0;
                 Dropped++;
             }
-            var start = (_read + _count) % Size;
-            var chunk = Math.Min(Size - start, samples.Length);
+            var start = ((_read + _count) % Size) * _channels;
+            var chunk = Math.Min(_data.Length - start, samples.Length);
             samples[..chunk].CopyTo(_data.AsSpan(start));
             samples[chunk..].CopyTo(_data);
             _count += Frame;
@@ -65,9 +66,11 @@ internal sealed class LiveBuffer : IWaveProvider
                     _error = _position = 0;
                     break;
                 }
-                var a = _data[_read];
-                float value = a + (_data[(_read + 1) % Size] - a) * (float)_position;
-                dst[2 * i] = dst[2 * i + 1] = value;
+                int left = _read * _channels, next = ((_read + 1) % Size) * _channels;
+                float value = _data[left] + (_data[next] - _data[left]) * (float)_position;
+                dst[2 * i] = value;
+                dst[2 * i + 1] = _channels == 1 ? value :
+                    _data[left + 1] + (_data[next + 1] - _data[left + 1]) * (float)_position;
                 _position += stride;
                 int advance = (int)_position;
                 _position -= advance;

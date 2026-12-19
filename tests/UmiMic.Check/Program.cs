@@ -13,7 +13,12 @@ internal static class Program
     {
         try
         {
-            if (args.Length == 0) { Console.WriteLine("Use devices, meter, cable, speech <wav>, realtime, ui, offline or bench."); return 0; }
+            if (args.Length == 0) { Console.WriteLine("Use devices, meter, cable, speaker, speech <wav>, realtime, ui, offline, bench, verify-update <folder> or check-update <folder>."); return 0; }
+            if (args is ["verify-update", var local]) return UpdateChecks.Local(local);
+            if (args is ["check-update", var download]) return UpdateChecks.Published(download).GetAwaiter().GetResult();
+            if (args[0] == "speaker") return SpeakerCheck.Run();
+            if (args is ["speaker-usb", "--switch-for-3s-at-100"]) return SpeakerCheck.LiveUsb(false);
+            if (args is ["speaker-usb", "--switch-for-3s-at-100", "--preview"]) return SpeakerCheck.LiveUsb(true);
             if (args[0] == "offline")
             {
                 if (args.Length == 1) return OfflineCheck.Run();

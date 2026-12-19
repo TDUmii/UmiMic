@@ -57,7 +57,7 @@ public partial class MainWindow
 
     private void TryClick(object sender, RoutedEventArgs args)
     {
-        if (_busy || _session != null || IsOverlay) return;
+        if (_busy || _session != null || IsOverlay || Updates.Installing || Speakers.Busy) return;
         ReloadDevices();
         if (SourceMic != null) _ = BeginAudio(true);
     }
@@ -176,8 +176,9 @@ public partial class MainWindow
         {
             bool processed = ReferenceEquals(sender, BoostedButton);
             bool dry = ReferenceEquals(sender, UnfilteredButton);
-            _player = dry ? _trial.ListenUnfiltered(_trialPercent)
-                : processed ? _trial.ListenTone(_trialPercent, ReviewTone.Tone) : _trial.Listen(false);
+            string? output = Speakers.Active ? Speakers.SelectedDeviceId : null;
+            _player = dry ? _trial.ListenUnfiltered(_trialPercent, output)
+                : processed ? _trial.ListenTone(_trialPercent, ReviewTone.Tone, output) : _trial.Listen(false, output);
             _listening = (Button)sender;
             TrialState.Text = dry ? "Đang nghe bản chưa lọc" : processed
                 ? TonePlayingLabel() : "Đang nghe bản gốc";
@@ -221,13 +222,17 @@ public partial class MainWindow
             _trial = null;
         }
         ShowPage(null);
-        PowerButton.Focus();
+        if (SpeakerTab.IsChecked == true) Speakers.SpeakerPower.Focus();
+        else if (UpdateTab.IsChecked == true) Updates.CheckUpdate.Focus();
+        else PowerButton.Focus();
     }
 
     private void OnPreviewKey(object sender, KeyEventArgs args)
     {
         if (args.Key == Key.Escape && IsOverlay) { Back(); args.Handled = true; return; }
         if (args.Key == Key.F1 && HelpButton.IsEnabled) { HelpClick(sender, args); args.Handled = true; return; }
+        if (args.Key == Key.L && Keyboard.Modifiers == ModifierKeys.Control && !args.IsRepeat)
+        { ToggleSpeaker(); args.Handled = true; }
         if (args.Key == Key.M && Keyboard.Modifiers == ModifierKeys.Control && !args.IsRepeat)
         { Toggle(); args.Handled = true; }
     }
@@ -259,10 +264,20 @@ public partial class MainWindow
     private void MinimizeClick(object sender, RoutedEventArgs args) => WindowState = WindowState.Minimized;
     private void CloseClick(object sender, RoutedEventArgs args) => Close();
 
+    private void OnClosing(object? sender, System.ComponentModel.CancelEventArgs args)
+    {
+        // Let the worker return its lease or clean up a partial download before shutdown.
+        if (!Speakers.Busy && !Updates.Busy) return;
+        args.Cancel = true;
+        _closePending = true;
+        Updates.Cancel();
+    }
+
     private void OnClosed(object? sender, EventArgs args)
     {
         _closing = true;
         _operation++;
+        Speakers.Stop();
         _timer.Stop();
         _persist.Stop();
         StopAudio();

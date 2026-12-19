@@ -21,7 +21,7 @@ public partial class MainWindow : Window
     private MicSession? _session;
     private TrialClip? _trial;
     private TrialPlayer? _player;
-    private bool _ready, _refreshing, _closing, _busy, _trialFiltered;
+    private bool _ready, _refreshing, _closing, _busy, _trialFiltered, _closePending;
     private Button? _listening;
     private int _operation;
     private float _level;
@@ -36,7 +36,8 @@ public partial class MainWindow : Window
 
     public MainWindow() : this(MicSession.Start, null, true) { }
 
-    internal MainWindow(Func<Microphone,int,bool,TrialClip?,VoiceTone,MicSession> open, string? profile, bool showTray)
+    internal MainWindow(Func<Microphone,int,bool,TrialClip?,VoiceTone,MicSession> open, string? profile, bool showTray,
+        Func<SpeakerDevice, SpeakerSettings, bool, ISpeakerSession>? speakerStart = null, Func<SpeakerDevices>? speakerScan = null)
     {
         _showTray = showTray;
         _open = open;
@@ -48,6 +49,19 @@ public partial class MainWindow : Window
         Gain.Value = _settings.Percent;
         Denoise.IsChecked = _settings.Denoise;
         MainTone.Tone = new(_settings.Mode, _settings.Amount);
+        LegalTitle.Text = $"Umi Mic {UpdateService.Current}";
+        Speakers.Initialize(_settings, profile == null && showTray, speakerStart, speakerScan);
+        Speakers.Changed += () => { ScheduleSave(); UpdateTray(); };
+        Speakers.StateChanged += SessionChanged;
+        Speakers.Failed += () =>
+        {
+            if (_closing || _closePending || IsOverlay) return;
+            SpeakerTab.IsChecked = true;
+            if (!IsVisible) BringBack();
+        };
+        Updates.StateChanged += SessionChanged;
+        Updates.Restart += Close;
+        Closing += OnClosing;
         _timer.Tick += Pump;
         _persist.Tick += (_,_) => SaveSettings();
         _ready = true;
@@ -61,7 +75,7 @@ public partial class MainWindow : Window
     {
         if (_showTray && _tray == null)
         {
-            try { _tray = new(BringBack, Toggle, Close); }
+            try { _tray = new(BringBack, Toggle, ToggleSpeaker, Close); }
             catch (Exception ex) when (ex is IOException or ArgumentException or System.ComponentModel.Win32Exception)
             { /* A shell without a notification area can still use normal taskbar minimization. */ }
         }
@@ -134,7 +148,9 @@ public partial class MainWindow : Window
     {
         if (!_ready || _refreshing || _closing) return;
         var tone = MainTone.Tone;
-        _settings = new(Percent, Denoise.IsChecked == true, SourceMic?.Id ?? _settings.MicId, tone.Mode, tone.Amount);
+        var speaker = Speakers.Settings;
+        _settings = new(Percent, Denoise.IsChecked == true, SourceMic?.Id ?? _settings.MicId, tone.Mode, tone.Amount,
+            speaker.Percent, speaker.Mode, speaker.Leveling, speaker.Balance, Speakers.SelectedDeviceId, Speakers.Automatic);
         _persist.Stop();
         _persist.Start();
     }
@@ -201,24 +217,53 @@ public partial class MainWindow : Window
         StatusText.Foreground = ColorOf(active ? "Accent" : "Muted");
     }
 
+    private void TabChanged(object sender, RoutedEventArgs e)
+    {
+        if (!_ready) return;
+        MainSurface.Visibility = MicTab.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        Speakers.Visibility = SpeakerTab.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        Updates.Visibility = UpdateTab.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        if (SpeakerTab.IsChecked == true) Speakers.Refresh();
+        SyncState();
+    }
+
+    private void SessionChanged()
+    {
+        if (_closing) return;
+        SyncState();
+        if (_closePending && !Speakers.Busy && !Updates.Busy)
+        {
+            _closePending = false;
+            Dispatcher.BeginInvoke(Close);
+        }
+    }
+
     private void SyncState()
     {
         if (!_ready) return;
         var live = Live;
         var inTrial = _trial != null;
         var state = _busy ? "Đang mở" : live ? "Đang bật" : inTrial ? (_session == null ? "Nghe thử" : "Đang thử") : "Đang tắt";
-        SetStatus(state, live || _session != null);
+        if (Speakers.Busy) state = "Đang mở loa";
+        else if (Speakers.Active && !inTrial && !_busy) state = live ? "Mic + loa" : "Đang bật loa";
+        else if (live && MicTab.IsChecked != true) state = "Đang bật mic";
+        SetStatus(state, live || _session != null || Speakers.Active);
+        MicDot.Visibility = live ? Visibility.Visible : Visibility.Collapsed;
+        SpeakerDot.Visibility = Speakers.Active ? Visibility.Visible : Visibility.Collapsed;
+        Updates.SetAudio(live || _busy || inTrial || Speakers.Active || Speakers.Busy);
+        Speakers.Block(Updates.Installing || inTrial);
+        MicTab.IsEnabled = SpeakerTab.IsEnabled = !Updates.Installing;
         Mics.IsEnabled = !live && !_busy;
         Mics.ToolTip = live ? "Tắt tăng mic để đổi đầu vào" : "Chọn mic thật bạn đang nói vào";
         PowerText.Text = _busy ? "Đang mở mic…" : live ? "Tắt tăng mic" : "Bật tăng mic";
         AutomationProperties.SetName(PowerButton, PowerText.Text);
         PowerButton.Background = ColorOf(live ? "Stop" : "Accent");
         PowerButton.Foreground = ColorOf(live ? "Canvas" : "OnAccent");
-        PowerButton.IsEnabled = !_busy && !inTrial && (live || (SourceMic != null && _devices?.HasCable == true));
-        TestButton.IsEnabled = !_busy && !inTrial && !live && SourceMic != null;
+        PowerButton.IsEnabled = !Updates.Installing && !_busy && !inTrial && (live || (SourceMic != null && _devices?.HasCable == true));
+        TestButton.IsEnabled = !Updates.Installing && !_busy && !inTrial && !live && !Speakers.Busy && SourceMic != null;
         TestButton.ToolTip = live ? "Tắt tăng mic để nghe thử riêng" : "Thu 5 giây và nghe lại trong ứng dụng";
-        HelpButton.IsEnabled = !inTrial && !_busy;
-        MainSurface.IsEnabled = !IsOverlay;
+        HelpButton.IsEnabled = !inTrial && !_busy && !Updates.Installing;
+        Workspace.IsEnabled = !IsOverlay;
         if (!live)
         {
             if (_devices?.HasCable == true) RouteText.Text = "Trong ứng dụng gọi, chọn mic ";
@@ -229,13 +274,20 @@ public partial class MainWindow : Window
         UpdateTray();
     }
 
-    private void UpdateTray() => _tray?.Update(Live, Percent, !IsOverlay && PowerButton.IsEnabled, StatusText.Text);
+    private void UpdateTray() => _tray?.Update(Live, Percent, !IsOverlay && PowerButton.IsEnabled,
+        Speakers.Active, Speakers.Settings.Percent, !IsOverlay && Speakers.SpeakerPower.IsEnabled);
+
+    private void ToggleSpeaker()
+    {
+        if (IsOverlay || _closing || _closePending || Updates.Installing) return;
+        Speakers.Toggle();
+    }
 
     private void ToggleClick(object sender, RoutedEventArgs args) => Toggle();
 
     private void Toggle()
     {
-        if (_busy || _closing || _trial != null) return;
+        if (_busy || _closing || _closePending || Updates.Installing || _trial != null) return;
         if (IsOverlay && Live) ShowPage(null);
         if (IsOverlay) return;
         if (Live)
@@ -254,7 +306,7 @@ public partial class MainWindow : Window
 
     private async Task BeginAudio(bool trial)
     {
-        if (_busy || _closing || SourceMic is not { } mic) return;
+        if (_busy || _closing || _closePending || Updates.Installing || SourceMic is not { } mic) return;
         int token = ++_operation;
         _busy = true;
         Warn(null);

@@ -1,8 +1,8 @@
-UMI MIC 1.2.0  •  WINDOWS 64-BIT
+UMI MIC 1.3.0  •  WINDOWS 64-BIT
 
 DÙNG NGAY
 
-1. Mở UmiMic.exe. Chọn mic thật ở dòng đầu, ví dụ Microphone (USB Microphone).
+1. Giải nén gói ZIP. Mở UmiMic.exe và chọn mic thật trong thẻ Mic.
 2. Giữ Ưu tiên giọng nói ở trạng thái bật, chọn mức tăng âm và chất giọng,
    rồi nhấn Bật tăng mic. Bạn có thể chỉnh cả hai trong lúc đang nói.
 3. Trong mục Microphone của Zoom, Zalo, Google Meet, Discord hoặc ứng dụng gọi,
@@ -58,13 +58,56 @@ CHỌN MỨC ÂM
   Bộ lọc có thể vẫn để lọt tiếng người khác, tiếng ho hoặc tiếng nhạc có lời.
   Tránh để quạt thổi thẳng vào mic vì tín hiệu đã vỡ sẽ khó phục hồi.
 
+TĂNG LOA HOẶC TAI NGHE
+
+1. Mở thẻ Loa và chọn loa hoặc tai nghe thật muốn dùng. Bắt đầu từ 100%.
+   Nếu đang đeo tai nghe, giảm âm lượng nghe trước khi thử.
+2. Để bật Tự chuyển đầu ra Windows và nhấn Bật tăng loa. Nhấn Thử loa trái / phải
+   để nghe hai nốt nhỏ lần lượt ở trái và phải. Nếu chỉ nghe một bên, bấm vào
+   số cạnh thanh Trái / Phải để đưa về Giữa.
+3. Kéo lên từ từ, tối đa 400%. Nút − và + điều chỉnh 10 điểm phần trăm.
+   Mức 100% là hệ số 1 lần trước các hiệu ứng và bộ giới hạn đỉnh.
+   Nếu thấy Đang hạ đỉnh âm thường xuyên, hãy giảm mức tăng.
+4. Chọn Tự nhiên để giữ màu âm gốc, Rõ lời cho hội thoại hoặc Bass ấm cho nhạc.
+   Cân âm lượng nâng đoạn nhỏ và hạ đoạn lớn. Đặt lại đưa hiệu ứng loa về
+   Tự nhiên, mức 125%, cân bằng giữa và tắt Cân âm lượng.
+5. Nhấn Tắt tăng loa hoặc thoát ứng dụng để trả lại đầu ra tự động.
+   Mic và loa bật, tắt riêng. Đường loa không chuyển âm thanh vào CABLE.
+
+Loa cần Steam Streaming Speakers của Steam Remote Play, ở trạng thái hoạt động.
+Không chọn Steam Streaming Microphone hoặc CABLE Input làm loa nghe.
+Nếu thiếu loa ảo, kiểm tra danh sách thiết bị phát trong Âm thanh Windows.
+Không dùng đồng thời với một phiên Steam Remote Play. Không cần loa ảo để tăng mic.
+
+• Khi Tự chuyển đầu ra Windows bật, app tạm chuyển đầu ra mặc định sang
+  Steam Streaming Speakers, xử lý âm rồi phát lại ra loa thật đã chọn.
+  Nếu ứng dụng đang phát vẫn dùng loa cũ, chọn Mặc định trong bộ trộn
+  hoặc mở lại ứng dụng đó. Có thể có độ trễ nhỏ khi xem phim hoặc chơi game.
+• Muốn chỉ tăng một ứng dụng, tắt Tự chuyển đầu ra Windows trước khi bật loa.
+  Mở Bộ trộn Windows, chọn Steam Streaming Speakers cho ứng dụng cần tăng.
+  Khi dừng, trả ứng dụng đó về Mặc định. Umi Mic không tự sửa lựa chọn riêng này.
+• Nếu Windows từ chối chuyển đầu ra tự động, hãy dùng cách thủ công trên.
+  Khi app bị đóng đột ngột, mở lại để khôi phục loa cũ. Nếu loa cũ đã bị rút,
+  hãy cắm lại hoặc chọn loa thật trong Cài đặt Windows → Hệ thống → Âm thanh.
+
+CẬP NHẬT
+
+1. Mở thẻ Cập nhật và nhấn Kiểm tra cập nhật. App chỉ tra GitHub khi bạn yêu cầu.
+2. Khi có bản mới, dừng tăng mic, tăng loa và thử giọng. Chọn Tải và cài đặt.
+   App giữ đúng bản Lite hoặc Standalone, kiểm tra chữ ký và mã SHA-256,
+   rồi mở lại với các thiết lập đã lưu. Mic và loa vẫn tắt khi khởi động.
+3. Nếu không ghi được vào thư mục ứng dụng, tải ZIP tại
+   https://github.com/TDUmii/UmiMic/releases/latest
+   rồi giải nén vào thư mục bạn có quyền ghi. Giữ tên UmiMic.exe.
+
 THAO TÁC
 
 • Nút − trên thanh tiêu đề thu nhỏ app xuống khay hệ thống cạnh đồng hồ.
   Bấm biểu tượng sóng âm để mở lại hoặc bấm chuột phải để bật, tắt, thoát.
-• Nhấn × để dừng thu và thoát hẳn. Mở lại app luôn bắt đầu ở trạng thái tắt.
-• Ctrl+M bật hoặc tắt khi cửa sổ đang được chọn. F1 mở hướng dẫn. Esc quay lại.
-• App nhớ mic, mức tăng, lọc ồn, chất giọng và mức hiệu ứng trong
+• Nhấn × để dừng cả mic và loa. Mở lại app luôn bắt đầu ở trạng thái tắt.
+• Khi cửa sổ có tiêu điểm, Ctrl+M bật/tắt mic, Ctrl+L bật/tắt loa.
+  F1 mở hướng dẫn. Esc quay lại.
+• App nhớ thiết bị, mức tăng, bộ lọc và hiệu ứng trong
   %LOCALAPPDATA%\UmiMic\settings.json.
   App không tự sửa mic mặc định, mức âm Windows hoặc cài đặt trong Zoom.
 
@@ -80,8 +123,9 @@ NẾU ĐẦU BÊN KIA KHÔNG NGHE
 
 YÊU CẦU
 
-Máy cần có VB-CABLE với cả CABLE Input và CABLE Output.
+Để đưa mic đã xử lý vào cuộc gọi, máy cần cả CABLE Input và CABLE Output.
 Trang chính thức của nhà phát triển là https://vb-audio.com/Cable/
 Bản Lite dùng Microsoft .NET Desktop Runtime 8 x64 đã cài trên máy.
 Bản Standalone mang sẵn bộ chạy .NET và vẫn cần VB-CABLE để gọi.
-Không bản nào tự cài driver. Ứng dụng không yêu cầu đăng nhập hay kết nối mạng.
+Không bản nào tự cài driver. Xử lý âm thanh ngoại tuyến, không cần đăng nhập.
+Chỉ tính năng cập nhật và các liên kết web cần kết nối mạng.
