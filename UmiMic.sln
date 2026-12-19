@@ -1,0 +1,50 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{266F78EB-E832-43B9-9664-6E18329ADC30}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UmiMic.Audio", "src\UmiMic.Audio\UmiMic.Audio.csproj", "{7C2CBDAB-D27F-4991-BC0E-7C53FE0ADF17}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UmiMic.App", "src\UmiMic.App\UmiMic.App.csproj", "{BE9C97D3-E029-4A0E-B869-752D1B197DD2}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{42A9F7CE-03FF-4B8A-9A53-0E4726A19D38}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UmiMic.Tests", "tests\UmiMic.Tests\UmiMic.Tests.csproj", "{05A98ACA-3D5F-4594-9707-B94DBD0CF351}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UmiMic.Check", "tests\UmiMic.Check\UmiMic.Check.csproj", "{CFA66A15-E8DF-4AE6-8EE7-DBCC3E2AB54F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7C2CBDAB-D27F-4991-BC0E-7C53FE0ADF17}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7C2CBDAB-D27F-4991-BC0E-7C53FE0ADF17}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7C2CBDAB-D27F-4991-BC0E-7C53FE0ADF17}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7C2CBDAB-D27F-4991-BC0E-7C53FE0ADF17}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BE9C97D3-E029-4A0E-B869-752D1B197DD2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BE9C97D3-E029-4A0E-B869-752D1B197DD2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BE9C97D3-E029-4A0E-B869-752D1B197DD2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BE9C97D3-E029-4A0E-B869-752D1B197DD2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{05A98ACA-3D5F-4594-9707-B94DBD0CF351}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{05A98ACA-3D5F-4594-9707-B94DBD0CF351}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{05A98ACA-3D5F-4594-9707-B94DBD0CF351}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{05A98ACA-3D5F-4594-9707-B94DBD0CF351}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CFA66A15-E8DF-4AE6-8EE7-DBCC3E2AB54F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CFA66A15-E8DF-4AE6-8EE7-DBCC3E2AB54F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CFA66A15-E8DF-4AE6-8EE7-DBCC3E2AB54F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CFA66A15-E8DF-4AE6-8EE7-DBCC3E2AB54F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{7C2CBDAB-D27F-4991-BC0E-7C53FE0ADF17} = {266F78EB-E832-43B9-9664-6E18329ADC30}
+		{BE9C97D3-E029-4A0E-B869-752D1B197DD2} = {266F78EB-E832-43B9-9664-6E18329ADC30}
+		{05A98ACA-3D5F-4594-9707-B94DBD0CF351} = {42A9F7CE-03FF-4B8A-9A53-0E4726A19D38}
+		{CFA66A15-E8DF-4AE6-8EE7-DBCC3E2AB54F} = {42A9F7CE-03FF-4B8A-9A53-0E4726A19D38}
+	EndGlobalSection
+EndGlobal

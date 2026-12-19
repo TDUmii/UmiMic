@@ -1,0 +1,87 @@
+UMI MIC 1.2.0  •  WINDOWS 64-BIT
+
+DÙNG NGAY
+
+1. Mở UmiMic.exe. Chọn mic thật ở dòng đầu, ví dụ Microphone (USB Microphone).
+2. Giữ Ưu tiên giọng nói ở trạng thái bật, chọn mức tăng âm và chất giọng,
+   rồi nhấn Bật tăng mic. Bạn có thể chỉnh cả hai trong lúc đang nói.
+3. Trong mục Microphone của Zoom, Zalo, Google Meet, Discord hoặc ứng dụng gọi,
+   chọn CABLE Output (VB-Audio Virtual Cable). Giữ nguyên loa hoặc tai nghe.
+   Nếu ứng dụng đã dùng đúng CABLE Output thì lần sau chỉ cần bật Umi Mic.
+
+Dòng dưới nút Bật cho biết có ứng dụng nào đang dùng CABLE Output hay chưa.
+Đây là trạng thái dùng thiết bị trên Windows. Hãy kiểm tra trong ứng dụng gọi
+để chắc chắn cuộc gọi bạn muốn đã chọn đúng mic và không bị tắt tiếng.
+
+Khi tắt Umi Mic, giọng của bạn sẽ ngừng đi vào CABLE Output.
+Muốn tiếp tục gọi mà không tăng âm, hãy chọn lại mic thật trong ứng dụng gọi.
+
+CHỌN CHẤT GIỌNG
+
+• Tự nhiên giữ nguyên cao độ và màu giọng. Tăng âm và lọc ồn vẫn hoạt động.
+• Ấm hơn làm giọng đầy, dịu hơn mà không hạ cao độ. Thử Độ ấm 50% trước.
+• Trầm hơn hạ cao độ phần có giọng và thêm chút ấm. Thử Độ trầm 35–50%.
+  50% hạ khoảng 1,5 bán âm. 100% hạ tối đa 3 bán âm và có thể nghe kém tự nhiên.
+  Với tiếng thì thầm hoặc phụ âm không có cao độ rõ, tác dụng có thể nhẹ hơn.
+• Thanh nhỏ chỉnh độ ấm hoặc độ trầm từ 0 đến 100%. Kéo về 0% để bỏ hiệu ứng.
+  Thanh lớn bên trên vẫn điều khiển âm lượng riêng. Đổi giọng không ngắt mic.
+• Khi bật Ưu tiên giọng nói, hiệu ứng cần phát hiện giọng rõ để hạn chế
+  làm tiếng gió và tiếng ù to lên. Nên giữ bật nếu mic ở xa hoặc gần quạt.
+
+NGHE THỬ BẰNG GIỌNG CỦA BẠN
+
+1. Khi đã kết thúc cuộc gọi, tắt tăng mic rồi nhấn Thử giọng. Giữ yên 1 giây
+   rồi nói một câu. Mỗi bản thử dài 5 giây.
+2. Đeo tai nghe hoặc giảm âm lượng loa. Nhấn nút nghe ngoài cùng bên phải.
+   Đổi giữa Tự nhiên, Ấm hơn và Trầm hơn ngay khi đang nghe. Bạn cũng có thể
+   kéo thanh nhỏ trong khi phát. Không cần thu lại mỗi lần đổi giọng.
+3. Nhấn Dùng giọng này để lưu mà vẫn giữ mức tăng mic hiện tại. Nút có
+   phần trăm gợi ý sẽ áp dụng luôn mức tăng âm mới. Nhấn Esc để huỷ thay đổi.
+4. Giọng gốc phát âm thu trực tiếp. Chưa lọc chỉ tăng âm, chưa đổi giọng.
+   Khi tắt Ưu tiên giọng nói, nút Chưa lọc sẽ ẩn.
+
+Bản thử chỉ nằm trong bộ nhớ, không chuyển vào CABLE và được xoá khi quay lại.
+Umi Mic không tự phát lại. Ứng dụng khác vẫn có thể dùng mic thật độc lập.
+
+CHỌN MỨC ÂM
+
+• 100% giữ hệ số khuếch đại 1 lần. 200% tăng biên độ 2 lần, 400% tăng 4 lần.
+  Độ to cảm nhận còn phụ thuộc vào giọng, tiếng nền và ứng dụng nhận âm thanh.
+• Thử 300–400% trước. Nếu vẫn nhỏ, tăng dần đến 500–600%.
+• Kéo thanh, nhấn các mốc phần trăm, bấm − / + để đổi 25 điểm phần trăm
+  hoặc dùng phím mũi tên trên thanh kéo để chỉnh từng 1%.
+• Nếu thường thấy “Đã hạ đỉnh”, giảm một ít phần trăm. Bộ giới hạn hoạt động
+  tự động và không sửa được tiếng đã rè ngay từ mic gốc.
+• Ưu tiên giọng nói giảm tiếng gió, tiếng quạt và hạ tạp âm trong khoảng nghỉ.
+  “Đang lọc tiếng nền” khi bạn ngừng nói là bình thường. Nếu bạn thì thầm mà
+  bị mất chữ, thử đưa mic gần hơn hoặc tắt Ưu tiên giọng nói để đối chiếu.
+  Bộ lọc có thể vẫn để lọt tiếng người khác, tiếng ho hoặc tiếng nhạc có lời.
+  Tránh để quạt thổi thẳng vào mic vì tín hiệu đã vỡ sẽ khó phục hồi.
+
+THAO TÁC
+
+• Nút − trên thanh tiêu đề thu nhỏ app xuống khay hệ thống cạnh đồng hồ.
+  Bấm biểu tượng sóng âm để mở lại hoặc bấm chuột phải để bật, tắt, thoát.
+• Nhấn × để dừng thu và thoát hẳn. Mở lại app luôn bắt đầu ở trạng thái tắt.
+• Ctrl+M bật hoặc tắt khi cửa sổ đang được chọn. F1 mở hướng dẫn. Esc quay lại.
+• App nhớ mic, mức tăng, lọc ồn, chất giọng và mức hiệu ứng trong
+  %LOCALAPPDATA%\UmiMic\settings.json.
+  App không tự sửa mic mặc định, mức âm Windows hoặc cài đặt trong Zoom.
+
+NẾU ĐẦU BÊN KIA KHÔNG NGHE
+
+• Bấm Bật tăng mic. Khi nói, kiểm tra thanh Mức âm ra có nhảy.
+• Nếu thanh không nhảy, kiểm tra nút tắt mic, quyền Microphone trong Windows
+  và mic đầu vào ở dòng đầu. Cắm lại mic rồi mở danh sách để tìm lại.
+• Nếu thanh nhảy mà bên kia chưa nghe, kiểm tra mic trong cuộc gọi là
+  CABLE Output, không chọn CABLE Input làm loa. Kiểm tra trạng thái tắt tiếng.
+• Nếu mức âm tự đổi, kiểm tra chức năng tự chỉnh âm lượng mic của ứng dụng gọi.
+• Ứng dụng khác cũng phát vào CABLE Input sẽ trộn âm với giọng của bạn.
+
+YÊU CẦU
+
+Máy cần có VB-CABLE với cả CABLE Input và CABLE Output.
+Trang chính thức của nhà phát triển là https://vb-audio.com/Cable/
+Bản Lite dùng Microsoft .NET Desktop Runtime 8 x64 đã cài trên máy.
+Bản Standalone mang sẵn bộ chạy .NET và vẫn cần VB-CABLE để gọi.
+Không bản nào tự cài driver. Ứng dụng không yêu cầu đăng nhập hay kết nối mạng.

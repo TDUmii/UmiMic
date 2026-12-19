@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src data: blob:">
+<title>Umi Mic · Nghe thử bộ lọc</title>
+<style>
+__STYLES__
+</style>
+</head>
+<body>
+<main>
+<header>
+ <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="currentColor"/><path d="M7 16v4m5-9v14m6-18v22m6-17v12m5-8v4" stroke="#09291f" stroke-width="2.7" stroke-linecap="round"/></svg>
+ Umi Mic <span>Mic <b id="gain">373%</b> · Mẫu tiếng Việt</span>
+</header>
+<h1>Nghe thử bộ lọc gió</h1>
+<p>Nhấn Phát rồi chuyển qua lại giữa hai bản. Cùng một câu nói, cùng mức tăng âm và cùng vị trí phát.</p>
+<section class="deck" aria-label="So sánh âm thanh">
+ <div class="modes" role="group" aria-label="Chế độ lọc">
+  <button class="mode" id="before" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10c5-1 1-7-2-4M2 12h17c5 0 4-7 0-6M5 16h9c5 0 3 7-1 4"/></svg>Chưa lọc</button>
+  <button class="mode" id="after" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2" aria-hidden="true"><path d="M2 10v4m5-8v12m5-15v18m5-14v10m5-7v4"/></svg>Đã lọc</button>
+ </div>
+ <div class="chart"><canvas id="wave" aria-hidden="true"></canvas><input id="progress" aria-label="Vị trí nghe" type="range" min="0" max="10" step=".01" value="0"></div>
+ <div class="times"><span id="position">0:00.0</span><span id="length"></span></div>
+ <div class="actions">
+  <button id="play"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path id="symbol" d="M3 1L15 8 3 15Z"/></svg><span id="playLabel">Phát</span></button>
+  <button id="reset" aria-label="Nghe lại từ đầu" title="Nghe lại từ đầu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v6h6M4 9a9 9 0 1 1 .5 7"/></svg></button>
+  <span id="state" aria-live="polite">Chưa lọc</span>
+ </div>
+</section>
+<p class="note">Để ý tiếng gió trước khi người đọc bắt đầu và tiếng gõ phím khi đang nói. Mẫu nghe thử chạy ngay trên máy và không dùng mic của bạn.</p>
+<details>
+ <summary>Nguồn âm thanh và cách tạo mẫu</summary>
+ <p>Giọng đọc tiếng Việt của Google FLEURS và cộng tác viên, bộ <a href="https://huggingface.co/datasets/google/fleurs/tree/main/data/vi_vn" target="_blank" rel="noopener noreferrer">vi_vn, dev, ID 1517</a>, theo <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
+ <p>Âm thanh từ <a href="https://github.com/karolpiczak/ESC-50" target="_blank" rel="noopener noreferrer">ESC-50 của Karol J. Piczak</a> dùng để thử nghiệm cá nhân. Mẫu gió 3-117504-A-16 của klangfabrik và gõ phím 3-125548-A-32 của krissyeliot có bản gốc CC0 theo <a href="https://github.com/karolpiczak/ESC-50/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">danh sách tác giả và giấy phép</a>. Bộ ESC-50 được phân phối theo <a href="https://creativecommons.org/licenses/by-nc/3.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 3.0</a>.</p>
+ <p>Hai bản dùng cùng luồng tiếng Việt trộn gió, tiếng bàn phím và tiếng ù tổng hợp. Umi Mic 1.2.0 xử lý hai lần ở 373% với giọng Tự nhiên, một lần tắt và một lần bật Ưu tiên giọng nói. Mức phát được giảm đồng đều cho cả hai bản.</p>
+</details>
+</main>
+<script>
+const payload=__SAMPLES__;
+__PLAYER__
+</script>
+</html>
